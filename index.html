@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalC - Sleek Mid-Tone Slate Calculator</title>
+  <meta name="description" content="A premium, mid-tone calculator with active keyboard feedback, history tracking, and audio responses.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <main class="calculator-card" id="calculator">
+      <div class="calc-header">
+        <h1 class="calc-title">CalC</h1>
+        <div class="calc-controls">
+          <button class="icon-btn active" id="audio-toggle" title="Toggle Haptic Sound" aria-label="Toggle Sound Feedback">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+          </button>
+          <button class="icon-btn" id="copy-btn" title="Copy Current Value" aria-label="Copy to Clipboard">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+          <button class="icon-btn" id="history-toggle" title="View Calculation History" aria-label="Toggle History Drawer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="display-screen">
+        <span class="copy-toast" id="copy-toast">Copied!</span>
+        <div class="formula-display" id="formula-display" dir="ltr"></div>
+        <div class="preview-display" id="preview-display">0</div>
+      </div>
+      <div class="keypad">
+        <button class="key-btn action" data-val="clear" id="key-clear">AC</button>
+        <button class="key-btn action" data-val="backspace" id="key-backspace" title="Backspace (Backspace)" aria-label="Backspace">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+            <line x1="18" y1="9" x2="12" y2="15"></line>
+            <line x1="12" y1="9" x2="18" y2="15"></line>
+          </svg>
+        </button>
+        <button class="key-btn action" data-val="%" id="key-mod">%</button>
+        <button class="key-btn operator" data-val="/" id="key-divide">÷</button>
+        <button class="key-btn" data-val="7" id="key-7">7</button>
+        <button class="key-btn" data-val="8" id="key-8">8</button>
+        <button class="key-btn" data-val="9" id="key-9">9</button>
+        <button class="key-btn operator" data-val="*" id="key-multiply">×</button>
+        <button class="key-btn" data-val="4" id="key-4">4</button>
+        <button class="key-btn" data-val="5" id="key-5">5</button>
+        <button class="key-btn" data-val="6" id="key-6">6</button>
+        <button class="key-btn operator" data-val="-" id="key-subtract">−</button>
+        <button class="key-btn" data-val="1" id="key-1">1</button>
+        <button class="key-btn" data-val="2" id="key-2">2</button>
+        <button class="key-btn" data-val="3" id="key-3">3</button>
+        <button class="key-btn operator" data-val="+" id="key-add">+</button>
+        <button class="key-btn action" data-val="negate" id="key-negate">±</button>
+        <button class="key-btn" data-val="0" id="key-0">0</button>
+        <button class="key-btn" data-val="." id="key-decimal">.</button>
+        <button class="key-btn equals" data-val="=" id="key-equals">=</button>
+      </div>
+
+    </main>
+    <aside class="history-drawer" id="history-drawer" aria-label="Calculation History">
+      <div class="history-header">
+        <h2 class="history-title">History</h2>
+        <button class="icon-btn" id="clear-history-btn" title="Clear All History" aria-label="Clear History">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="history-list" id="history-list">
+        <div class="empty-history">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>No history yet</span>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
